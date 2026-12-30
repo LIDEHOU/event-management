@@ -21,7 +21,7 @@ Routes use the `/api` prefix.
 | `POST` | `/events/{event}/attendees` | Token | Register the signed-in user for an event |
 | `DELETE` | `/events/{event}/attendees/{attendee}` | Token | Remove an attendee |
 
-Send the token returned by `/login` as a bearer token on protected requests. Event endpoints accept an optional comma-separated `include` query parameter. Supported relation names are `user`, `attendees`, and `attendees.user`; attendee endpoints support `user`. Only exact names listed in `include` are loaded.
+Send the token returned by `/login` as a bearer token on protected requests. Personal access tokens expire after 24 hours; first-party sessions are not affected by this setting. Event endpoints accept an optional comma-separated `include` query parameter. Supported relation names are `user`, `attendees`, and `attendees.user`; attendee endpoints support `user`. Only exact names listed in `include` are loaded.
 
 ### Event fields
 
