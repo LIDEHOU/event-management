@@ -9,6 +9,13 @@ use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 
 trait CanLoadRelationships
 {
+  /**
+   * Load relations requested by `include` from the supplied list.
+   *
+   * The optional list overrides the controller's `$relations` property.
+   *
+   * @param array<int, string>|null $relations
+   */
   public function loadRelationships(
     Model|QueryBuilder|EloquentBuilder|HasMany $for,
     ?array $relations = null
