@@ -8,6 +8,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
+/** A queued email reminder for an event attendee. */
 class EventReminderNotification extends Notification  implements ShouldQueue
 {
     use Queueable;
