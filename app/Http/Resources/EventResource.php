@@ -8,7 +8,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class EventResource extends JsonResource
 {
     /**
-     * Transform the resource into an array.
+     * Serialize event fields and include relations only when they have been loaded.
      *
      * @return array<string, mixed>
      */
