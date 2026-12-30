@@ -55,7 +55,7 @@ class EventController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Apply validated updates only to event fields supplied in the request.
      */
     public function update(Request $request, Event $event)
     {
