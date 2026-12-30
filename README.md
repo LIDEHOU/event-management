@@ -25,6 +25,8 @@ Send the token returned by `/login` as a bearer token on protected requests. Per
 
 Event and attendee write routes are limited to 60 requests per minute per authenticated user.
 
+Paginated event and attendee lists use the `page` query parameter and return 15 items per page by default.
+
 ### Event fields
 
 | Field | Create | Update | Validation |
