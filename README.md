@@ -1,59 +1,36 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Event Management API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel API for managing events and their attendees. Events can be listed and viewed publicly; creating, updating, or deleting events requires a Sanctum token. Attendee lists and details are public, while registering for or removing an attendee requires authentication.
 
-## About Laravel
+## API
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Routes use the `/api` prefix.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Method | Endpoint | Access | Purpose |
+| --- | --- | --- | --- |
+| `POST` | `/login` | Public | Exchange email and password for an API token |
+| `POST` | `/logout` | Token | Revoke the signed-in user's tokens |
+| `GET` | `/user` | Token | Return the signed-in user |
+| `GET` | `/events` | Public | List events, newest first, with pagination |
+| `GET` | `/events/{event}` | Public | View an event |
+| `POST` | `/events` | Token | Create an event for the signed-in user |
+| `PUT` / `PATCH` | `/events/{event}` | Token | Update an event |
+| `DELETE` | `/events/{event}` | Token | Delete an event |
+| `GET` | `/events/{event}/attendees` | Public | List an event's attendees, newest first, with pagination |
+| `GET` | `/events/{event}/attendees/{attendee}` | Public | View an attendee |
+| `POST` | `/events/{event}/attendees` | Token | Register the signed-in user for an event |
+| `DELETE` | `/events/{event}/attendees/{attendee}` | Token | Remove an attendee |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Send the token returned by `/login` as a bearer token on protected requests. Event endpoints accept an optional comma-separated `include` query parameter. Supported relation names are `user`, `attendees`, and `attendees.user`; attendee endpoints support `user`. Only exact names listed in `include` are loaded.
 
-## Learning Laravel
+## Event reminders
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+The `app:send-event-reminders` command queues email notifications for attendees of events starting within the next 24 hours. The scheduler runs this command daily. A queue worker and a working mail configuration are needed to deliver the queued emails.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Local setup
 
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Install the PHP and Node.js dependencies, configure `.env` for your database and mailer, then run the Laravel migrations. Start the application and frontend asset watcher with `composer run dev`; this also starts the queue listener and log viewer.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project uses the MIT license declared in `composer.json`.
