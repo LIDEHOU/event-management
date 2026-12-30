@@ -33,7 +33,7 @@ Route::apiResource('events', EventController::class)
     ->only(['store', 'update', 'destroy'])
     ->middleware(['auth:sanctum', 'throttle:api']);
 
-// Protected routes
+// Nested attendee routes resolve each attendee through its parent event.
 Route::apiResource('events.attendees', AttendeeController::class)
     ->scoped()
     ->only(['store', 'destroy'])
