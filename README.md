@@ -23,6 +23,8 @@ Routes use the `/api` prefix.
 
 Send the token returned by `/login` as a bearer token on protected requests. Personal access tokens expire after 24 hours; first-party sessions are not affected by this setting. Event endpoints accept an optional comma-separated `include` query parameter. Supported relation names are `user`, `attendees`, and `attendees.user`; attendee endpoints support `user`. Only exact names listed in `include` are loaded.
 
+`POST /api/login` accepts a JSON object with required `email` and `password` fields. On success, the response contains the plain-text token in a `token` field.
+
 Event and attendee write routes are limited to 60 requests per minute per authenticated user.
 
 Paginated event and attendee lists use the `page` query parameter and return 15 items per page by default.
