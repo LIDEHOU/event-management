@@ -27,7 +27,7 @@ class EventController extends Controller
     }
 
     /**
-     * Create an event for the authenticated user after validating its time range.
+     * Require a name and ordered start/end times, then assign the authenticated user as owner.
      */
     public function store(Request $request)
     {
