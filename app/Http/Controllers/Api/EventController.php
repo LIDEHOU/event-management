@@ -16,7 +16,7 @@ class EventController extends Controller
 
 
     /**
-     * Display a listing of the resource.
+     * List events newest first, with pagination and requested relations.
      */
     public function index()
     {
