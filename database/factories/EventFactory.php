@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 class EventFactory extends Factory
 {
     /**
-     * Generate an event starting within a month and ending in the following month.
+     * Generate a start time within one month from now and an end time one to two months from now.
      *
      * @return array<string, mixed>
      */
