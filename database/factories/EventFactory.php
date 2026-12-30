@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 class EventFactory extends Factory
 {
     /**
-     * Define the model's default state.
+     * Generate an event starting within a month and ending in the following month.
      *
      * @return array<string, mixed>
      */
