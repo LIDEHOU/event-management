@@ -15,6 +15,9 @@ class AttendeeController extends Controller
 
     private array $relations = ['user'];
 
+    /**
+     * List this event's attendees newest first, with pagination.
+     */
     public function index(Event $event)
     {
         $attendees = $this->loadRelationships(
