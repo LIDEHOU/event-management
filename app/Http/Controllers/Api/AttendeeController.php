@@ -28,6 +28,9 @@ class AttendeeController extends Controller
         );
     }
 
+    /**
+     * Register the authenticated user as an attendee of the route's event.
+     */
     public function store(Request $request, Event $event)
     {
         // Gate::authorize('create', Attendee::class);
