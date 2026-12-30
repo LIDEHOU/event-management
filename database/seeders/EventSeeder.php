@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 class EventSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Create 200 events and assign each to a randomly selected existing user.
      */
     public function run(): void
     {
