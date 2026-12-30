@@ -9,6 +9,9 @@ use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
+    /**
+     * Issue a Sanctum personal access token for valid credentials.
+     */
     public function login(Request $request)
     {
         $request->validate([
@@ -37,6 +40,9 @@ class AuthController extends Controller
         ]);
     }
 
+    /**
+     * Revoke all personal access tokens belonging to the authenticated user.
+     */
     public function logout(Request $request)
     {
         $request->user()->tokens()->delete();
