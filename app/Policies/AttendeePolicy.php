@@ -41,13 +41,8 @@ class AttendeePolicy
     }
 
     /**
-     * Determine whether the user can delete the model.
+     * Allow deletion by either the event owner or the attendee.
      */
-    // public function delete(User $user, Attendee $attendee): bool
-    // {
-    //     return false;
-    // }
-
     public function delete(User $user, Attendee $attendee): bool
     {
         return $user->id === $attendee->event->user_id ||
