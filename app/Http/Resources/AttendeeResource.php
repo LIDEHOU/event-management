@@ -8,7 +8,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class AttendeeResource extends JsonResource
 {
     /**
-     * Transform the resource into an array.
+     * Serialize the attendee model, including any relations that have been loaded.
      *
      * @return array<string, mixed>
      */
