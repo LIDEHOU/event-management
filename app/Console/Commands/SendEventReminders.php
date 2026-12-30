@@ -22,7 +22,7 @@ class SendEventReminders extends Command
      *
      * @var string
      */
-    protected $description = 'Sends notifications to all event atttendes that event starts soon';
+    protected $description = 'Queue email reminders for attendees of events starting within the next 24 hours.';
     /**
      * Execute the console command.
      */
