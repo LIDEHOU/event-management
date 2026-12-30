@@ -8,7 +8,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class UserResource extends JsonResource
 {
     /**
-     * Transform the resource into an array.
+     * Serialize the user model while honoring its hidden attributes.
      *
      * @return array<string, mixed>
      */
