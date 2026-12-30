@@ -10,7 +10,7 @@ use Illuminate\Validation\ValidationException;
 class AuthController extends Controller
 {
     /**
-     * Issue a Sanctum personal access token for valid credentials.
+     * Issue a Sanctum personal access token that expires after 24 hours.
      */
     public function login(Request $request)
     {
