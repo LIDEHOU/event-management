@@ -23,6 +23,17 @@ Routes use the `/api` prefix.
 
 Send the token returned by `/login` as a bearer token on protected requests. Event endpoints accept an optional comma-separated `include` query parameter. Supported relation names are `user`, `attendees`, and `attendees.user`; attendee endpoints support `user`. Only exact names listed in `include` are loaded.
 
+### Event fields
+
+| Field | Create | Update | Validation |
+| --- | --- | --- | --- |
+| `name` | Required | Optional | String, up to 255 characters |
+| `description` | Optional | Optional | String or `null` |
+| `start_time` | Required | Optional | Date |
+| `end_time` | Required | Optional | Date; must follow `start_time` when both are supplied |
+
+The authenticated user is assigned as the event owner when an event is created.
+
 ## Event reminders
 
 The `app:send-event-reminders` command queues email notifications for attendees of events starting within the next 24 hours. The scheduler runs this command daily. A queue worker and a working mail configuration are needed to deliver the queued emails.
