@@ -25,6 +25,9 @@ trait CanLoadRelationships
     return $for;
   }
 
+  /**
+   * Check whether the exact relation name is listed in the comma-separated include query parameter.
+   */
   protected function shouldIncludeRelation(string $relation): bool
   {
     $include = request()->query('include');
