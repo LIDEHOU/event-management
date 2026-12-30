@@ -23,6 +23,8 @@ Routes use the `/api` prefix.
 
 Send the token returned by `/login` as a bearer token on protected requests. Personal access tokens expire after 24 hours; first-party sessions are not affected by this setting. Event endpoints accept an optional comma-separated `include` query parameter. Supported relation names are `user`, `attendees`, and `attendees.user`; attendee endpoints support `user`. Only exact names listed in `include` are loaded.
 
+Event and attendee write routes are limited to 60 requests per minute per authenticated user.
+
 ### Event fields
 
 | Field | Create | Update | Validation |
