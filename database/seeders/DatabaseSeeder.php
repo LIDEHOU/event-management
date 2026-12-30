@@ -11,7 +11,7 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Create 1,000 users before seeding events and attendees.
      */
     public function run(): void
     {
