@@ -14,7 +14,7 @@ Routes use the `/api` prefix.
 | `GET` | `/events` | Public | List events, newest first, with pagination |
 | `GET` | `/events/{event}` | Public | View an event |
 | `POST` | `/events` | Token | Create an event for the signed-in user |
-| `PUT` / `PATCH` | `/events/{event}` | Token | Update an event |
+| `PUT` / `PATCH` | `/events/{event}` | Token | Update only the supplied event fields |
 | `DELETE` | `/events/{event}` | Token | Delete an event |
 | `GET` | `/events/{event}/attendees` | Public | List an event's attendees, newest first, with pagination |
 | `GET` | `/events/{event}/attendees/{attendee}` | Public | View an attendee |
