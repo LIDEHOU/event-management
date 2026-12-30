@@ -29,7 +29,7 @@ class EventController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Create an event for the authenticated user after validating its time range.
      */
     public function store(Request $request)
     {
