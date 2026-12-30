@@ -33,7 +33,7 @@ class EventPolicy
     }
 
     /**
-     * Determine whether the user can update the model.
+     * Allow updates only when the user owns the event.
      */
     public function update(User $user, Event $event): bool
     {
@@ -41,7 +41,7 @@ class EventPolicy
     }
 
     /**
-     * Determine whether the user can delete the model.
+     * Allow deletion only when the user owns the event.
      */
     public function delete(User $user, Event $event): bool
     {
